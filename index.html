@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facebook Reels AI Growth Blueprint</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #12121a;
+    --bg3: #1a1a26;
+    --card: #1e1e2e;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8e8f0;
+    --text2: #9999bb;
+    --text3: #6666aa;
+    --accent: #6c63ff;
+    --accent2: #4fc3f7;
+    --accent3: #a78bfa;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --coral: #fb923c;
+    --pink: #f472b6;
+    --teal: #2dd4bf;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  a { color: var(--accent2); text-decoration: none; }
+
+  /* NAV */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: 240px; height: 100vh;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 1rem 0;
+  }
+  #sidebar .logo {
+    padding: 0.75rem 1.25rem 1rem;
+    font-size: 13px; font-weight: 700;
+    color: var(--accent3);
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+  #sidebar a {
+    display: block;
+    padding: 0.45rem 1.25rem;
+    font-size: 12.5px;
+    color: var(--text2);
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  #sidebar a:hover, #sidebar a.active {
+    color: var(--text);
+    background: rgba(108,99,255,0.1);
+    border-left-color: var(--accent);
+  }
+  #sidebar .nav-section {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    text-transform: uppercase;
+    padding: 0.75rem 1.25rem 0.25rem;
+  }
+
+  /* MAIN */
+  #main {
+    margin-left: 240px;
+    min-height: 100vh;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a0d2e 50%, #0d1a2e 100%);
+    padding: 4rem 3rem 3rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -20%;
+    width: 60%; height: 200%;
+    background: radial-gradient(ellipse, rgba(108,99,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: 2.2rem; font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, #a78bfa 60%, #4fc3f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .hero p { color: var(--text2); font-size: 16px; max-width: 600px; }
+  .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.25rem; }
+  .badge {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+  .badge-purple { background: rgba(167,139,250,0.15); color: var(--accent3); border: 1px solid rgba(167,139,250,0.3); }
+  .badge-blue { background: rgba(79,195,247,0.12); color: var(--accent2); border: 1px solid rgba(79,195,247,0.25); }
+  .badge-green { background: rgba(74,222,128,0.12); color: var(--green); border: 1px solid rgba(74,222,128,0.25); }
+
+  /* SECTIONS */
+  .section {
+    padding: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 2rem;
+  }
+  .phase-num {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800; color: #fff;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.5rem; font-weight: 700;
+    color: #fff;
+  }
+  .section-header p {
+    font-size: 13px; color: var(--text3); margin-top: 2px;
+  }
+
+  h3 { font-size: 1.05rem; font-weight: 600; color: #fff; margin: 1.5rem 0 0.75rem; }
+  h4 { font-size: 0.9rem; font-weight: 600; color: var(--text2); margin: 1rem 0 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  p { color: var(--text2); margin-bottom: 0.75rem; }
+  ul, ol { color: var(--text2); padding-left: 1.5rem; margin-bottom: 0.75rem; }
+  li { margin-bottom: 0.35rem; }
+  strong { color: var(--text); font-weight: 600; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* NICHE TABLE */
+  .niche-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  .niche-table th {
+    background: var(--bg3);
+    color: var(--text3);
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border2);
+  }
+  .niche-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    font-size: 13.5px;
+    vertical-align: top;
+  }
+  .niche-table tr:last-child td { border-bottom: none; }
+  .niche-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .niche-table td:first-child { color: var(--text); font-weight: 500; }
+
+  /* STARS / DOTS */
+  .stars { color: var(--amber); font-size: 12px; }
+  .dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 3px;
+  }
+
+  /* PILL TAGS */
+  .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin: 2px;
+  }
+  .tag-green { background: rgba(74,222,128,0.1); color: #4ade80; border: 1px solid rgba(74,222,128,0.2); }
+  .tag-amber { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+  .tag-red { background: rgba(248,113,113,0.1); color: #f87171; border: 1px solid rgba(248,113,113,0.2); }
+  .tag-blue { background: rgba(79,195,247,0.1); color: #4fc3f7; border: 1px solid rgba(79,195,247,0.2); }
+  .tag-purple { background: rgba(167,139,250,0.1); color: #a78bfa; border: 1px solid rgba(167,139,250,0.2); }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: rgba(108,99,255,0.08);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    color: var(--text2);
+  }
+  .highlight-green {
+    background: rgba(74,222,128,0.07);
+    border: 1px solid rgba(74,222,128,0.18);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .highlight-amber {
+    background: rgba(251,191,36,0.07);
+    border: 1px solid rgba(251,191,36,0.2);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .highlight-red {
+    background: rgba(248,113,113,0.07);
+    border: 1px solid rgba(248,113,113,0.2);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+
+  /* STEP LIST */
+  .step-list { list-style: none; padding: 0; counter-reset: step; }
+  .step-list li {
+    counter-increment: step;
+    display: flex; gap: 14px;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    align-items: flex-start;
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-list li::before {
+    content: counter(step);
+    width: 24px; height: 24px;
+    background: rgba(108,99,255,0.2);
+    color: var(--accent3);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex; gap: 10px;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    font-size: 14px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "☐";
+    color: var(--accent3);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* TOOL CARD */
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+  }
+  .tool-card .tool-name {
+    font-size: 15px; font-weight: 700; color: #fff;
+    margin-bottom: 4px;
+  }
+  .tool-card .tool-type {
+    font-size: 11px; font-weight: 600;
+    color: var(--accent3);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 8px;
+  }
+  .tool-card p { font-size: 13px; color: var(--text2); margin: 0; }
+
+  /* WORKFLOW */
+  .workflow {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    align-items: center; margin: 0.75rem 0;
+  }
+  .workflow-step {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12.5px; color: var(--text);
+    white-space: nowrap;
+  }
+  .workflow-arrow { color: var(--text3); font-size: 14px; }
+
+  /* HOOKS TABLE */
+  .hooks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+    margin: 1rem 0;
+  }
+  .hook-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px; color: var(--text);
+    font-style: italic;
+  }
+
+  /* CALENDAR */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin: 1rem 0;
+  }
+  .cal-day {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 11px;
+    text-align: center;
+  }
+  .cal-day .day-num { color: var(--text3); font-size: 10px; margin-bottom: 3px; }
+  .cal-day .day-content { color: var(--text2); line-height: 1.3; }
+  .cal-day.highlight-day { border-color: rgba(108,99,255,0.4); background: rgba(108,99,255,0.08); }
+
+  /* MONETIZATION */
+  .money-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    border-top: 3px solid var(--accent);
+  }
+  .money-amount {
+    font-size: 1.6rem; font-weight: 800;
+    color: var(--green); margin: 0.25rem 0;
+  }
+
+  /* ROADMAP */
+  .roadmap {
+    position: relative;
+    padding-left: 2rem;
+    margin: 1rem 0;
+  }
+  .roadmap::before {
+    content: '';
+    position: absolute; left: 6px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent3), var(--teal));
+  }
+  .roadmap-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding-left: 1rem;
+  }
+  .roadmap-item::before {
+    content: '';
+    position: absolute; left: -1.4rem; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .roadmap-item .milestone { font-size: 12px; font-weight: 700; color: var(--accent3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .roadmap-item h4 { font-size: 15px; font-weight: 700; color: #fff; margin: 3px 0 5px; }
+  .roadmap-item p { font-size: 13px; color: var(--text2); margin: 0; }
+
+  /* BUDGET TABLE */
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table th {
+    background: var(--bg3); color: var(--text3);
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 10px 14px; text-align: left;
+    border-bottom: 1px solid var(--border2);
+  }
+  .budget-table td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    color: var(--text2); font-size: 13px;
+  }
+  .budget-table tr:last-child td { border-bottom: none; }
+  .budget-table td:first-child { color: var(--text); font-weight: 500; }
+  .budget-table .total { font-weight: 700; color: var(--green) !important; }
+
+  /* COMPLIANCE */
+  .rule-item {
+    display: flex; gap: 12px;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .rule-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .rule-content h5 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .rule-content p { font-size: 13px; color: var(--text2); margin: 0; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; }
+    .section { padding: 1.5rem; }
+    .hero { padding: 2rem 1.5rem; }
+    .hero h1 { font-size: 1.5rem; }
+    .niche-table { font-size: 12px; }
+    .niche-table th, .niche-table td { padding: 8px 10px; }
+    .calendar-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* SCROLL */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="logo">📱 FB REELS BLUEPRINT</div>
+  <div class="nav-section">Getting Started</div>
+  <a href="#phase0">Overview & Roadmap</a>
+  <div class="nav-section">Phases</div>
+  <a href="#phase1">Phase 1 — Niche Selection</a>
+  <a href="#phase2">Phase 2 — Page Setup</a>
+  <a href="#phase3">Phase 3 — AI Video System</a>
+  <a href="#phase4">Phase 4 — Viral Framework</a>
+  <a href="#phase5">Phase 5 — Automation</a>
+  <a href="#phase6">Phase 6 — Posting Strategy</a>
+  <a href="#phase7">Phase 7 — Monetization</a>
+  <a href="#phase8">Phase 8 — Policy Compliance</a>
+  <a href="#phase9">Phase 9 — Scaling</a>
+  <div class="nav-section">Resources</div>
+  <a href="#tools">Tool Stack</a>
+  <a href="#budget">Budget Tiers</a>
+  <a href="#checklists">Checklists</a>
+  <a href="#day90">90-Day Plan</a>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Facebook Reels AI Growth Blueprint</h1>
+  <p>Complete beginner-to-advanced system for building, growing, and monetizing Facebook Pages using AI-generated videos — from zero to $10,000/month.</p>
+  <div class="hero-badges">
+    <span class="badge badge-purple">9 Phases</span>
+    <span class="badge badge-blue">Complete AI Workflows</span>
+    <span class="badge badge-green">Monetization Roadmap</span>
+    <span class="badge badge-purple">Policy Compliant</span>
+    <span class="badge badge-blue">90-Day Action Plan</span>
+  </div>
+</div>
+
+<!-- PHASE 0: OVERVIEW -->
+<section class="section" id="phase0">
+  <div class="section-header">
+    <div class="phase-num">0</div>
+    <div>
+      <h2>Complete Beginner Roadmap Overview</h2>
+      <p>Start here — understand the full system before diving in</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>What is this system?</strong><br>
+    You will create a Facebook Page, use AI tools to generate videos, post them as Reels, grow your audience, and earn money through Facebook's monetization programs, affiliate marketing, and sponsorships — all with as much automation as possible.
+  </div>
+
+  <h3>The 3 Phases of Growth</h3>
+  <div class="card-grid-3">
+    <div class="card">
+      <div class="tag tag-amber">Months 1–2</div>
+      <h3 style="margin-top:10px">Foundation</h3>
+      <p>Set up page, create first videos, learn what works. Goal: 1,000 followers.</p>
+    </div>
+    <div class="card">
+      <div class="tag tag-blue">Months 2–3</div>
+      <h3 style="margin-top:10px">Growth</h3>
+      <p>Scale posting, find viral content, build automation. Goal: 5,000 followers + first $.</p>
+    </div>
+    <div class="card">
+      <div class="tag tag-green">Month 3+</div>
+      <h3 style="margin-top:10px">Monetization</h3>
+      <p>Qualify for programs, add revenue streams. Goal: $1,000+/month.</p>
+    </div>
+  </div>
+
+  <h3>Reality Check for Beginners</h3>
+  <div class="highlight-amber">
+    <ul style="margin:0;">
+      <li><strong>This takes real work.</strong> AI tools help a lot, but you still need to create, post, and iterate daily for 60–90 days before seeing significant results.</li>
+      <li><strong>Not all videos go viral.</strong> Plan for 9 out of 10 videos to perform averagely. Your job is to post enough volume to find your winners.</li>
+      <li><strong>Facebook monetization thresholds:</strong> You need 5,000 followers + 60,000 total minutes watched in the last 60 days for most programs.</li>
+      <li><strong>AI content needs a human touch.</strong> Purely AI-generated content without originality may get flagged. Add your own editing, captions, and creative choices.</li>
+    </ul>
+  </div>
+
+  <h3>Key Metrics to Track</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Week 1–2</h4>
+      <ul>
+        <li>Views per Reel</li>
+        <li>Reach (new accounts)</li>
+        <li>Follower growth rate</li>
+        <li>Watch time %</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Month 1–2</h4>
+      <ul>
+        <li>Average views per Reel</li>
+        <li>Shares per Reel (most important)</li>
+        <li>Profile visits from Reels</li>
+        <li>Follower count</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Month 3+</h4>
+      <ul>
+        <li>Total minutes watched</li>
+        <li>Stars received</li>
+        <li>Ad revenue</li>
+        <li>Affiliate clicks & conversions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 1: NICHE -->
+<section class="section" id="phase1">
+  <div class="section-header">
+    <div class="phase-num">1</div>
+    <div>
+      <h2>Choosing the Best AI Reels Niche</h2>
+      <p>Your niche is the single most important decision you'll make</p>
+    </div>
+  </div>
+
+  <h3>Niche Comparison Table</h3>
+  <p>All 12 niches rated across 5 dimensions. <strong>AI Ease</strong> = how easy to produce content with AI tools.</p>
+
+  <div style="overflow-x:auto;">
+  <table class="niche-table">
+    <thead>
+      <tr>
+        <th>Niche</th>
+        <th>Audience Size</th>
+        <th>Monetization</th>
+        <th>AI Ease</th>
+        <th>Competition</th>
+        <th>Viral Potential</th>
+        <th>Beginner Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🔥 Motivational</td>
+        <td>Massive (3B+)</td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-green">Easy</span></td>
+        <td><span class="tag tag-red">Very High</span></td>
+        <td><span class="stars">★★★★★</span></td>
+        <td><span class="tag tag-green">⭐ Top Pick</span></td>
+      </tr>
+      <tr>
+        <td>📖 Storytelling</td>
+        <td>Massive (2B+)</td>
+        <td><span class="stars">★★★★★</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="tag tag-amber">High</span></td>
+        <td><span class="stars">★★★★★</span></td>
+        <td><span class="tag tag-green">⭐ Top Pick</span></td>
+      </tr>
+      <tr>
+        <td>🔬 Facts/Trivia</td>
+        <td>Large (1.5B+)</td>
+        <td><span class="stars">★★★☆☆</span></td>
+        <td><span class="tag tag-green">Easy</span></td>
+        <td><span class="tag tag-amber">High</span></td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-green">⭐ Top Pick</span></td>
+      </tr>
+      <tr>
+        <td>🏛️ History</td>
+        <td>Large (1B+)</td>
+        <td><span class="stars">★★★☆☆</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-blue">Good Pick</span></td>
+      </tr>
+      <tr>
+        <td>💎 Luxury Lifestyle</td>
+        <td>Large (900M+)</td>
+        <td><span class="stars">★★★★★</span></td>
+        <td><span class="tag tag-green">Easy</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-green">⭐ Top Pick</span></td>
+      </tr>
+      <tr>
+        <td>🐾 Animals</td>
+        <td>Massive (3B+)</td>
+        <td><span class="stars">★★★☆☆</span></td>
+        <td><span class="tag tag-green">Easy</span></td>
+        <td><span class="tag tag-amber">High</span></td>
+        <td><span class="stars">★★★★★</span></td>
+        <td><span class="tag tag-green">⭐ Top Pick</span></td>
+      </tr>
+      <tr>
+        <td>💼 Business</td>
+        <td>Medium (600M+)</td>
+        <td><span class="stars">★★★★★</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="stars">★★★☆☆</span></td>
+        <td><span class="tag tag-blue">Good Pick</span></td>
+      </tr>
+      <tr>
+        <td>💰 Finance</td>
+        <td>Large (1B+)</td>
+        <td><span class="stars">★★★★★</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="stars">★★★☆☆</span></td>
+        <td><span class="tag tag-blue">Good Pick</span></td>
+      </tr>
+      <tr>
+        <td>❤️ Relationships</td>
+        <td>Massive (2B+)</td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="tag tag-amber">High</span></td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-blue">Good Pick</span></td>
+      </tr>
+      <tr>
+        <td>🏃 Health</td>
+        <td>Massive (2B+)</td>
+        <td><span class="stars">★★★★★</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="tag tag-red">Very High</span></td>
+        <td><span class="stars">★★★☆☆</span></td>
+        <td><span class="tag tag-amber">Moderate</span></td>
+      </tr>
+      <tr>
+        <td>✈️ Travel</td>
+        <td>Large (1.5B+)</td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-amber">Medium</span></td>
+        <td><span class="tag tag-red">Very High</span></td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-amber">Moderate</span></td>
+      </tr>
+      <tr>
+        <td>🤖 AI & Tech</td>
+        <td>Growing (500M+)</td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-green">Easy</span></td>
+        <td><span class="tag tag-amber">Low-Med</span></td>
+        <td><span class="stars">★★★★☆</span></td>
+        <td><span class="tag tag-blue">Good Pick</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>🏆 Top 5 Niches for Beginners (Detailed)</h3>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+      <div><span class="tag tag-purple">#1 Best Overall</span><h3 style="margin-top:8px">🔥 Motivational Content</h3></div>
+      <div style="text-align:right"><span class="money-amount" style="font-size:1.1rem">$500–$5,000/mo</span><br><span style="font-size:11px;color:var(--text3)">income potential</span></div>
+    </div>
+    <div class="two-col" style="margin-top:12px">
+      <div>
+        <h4>Why It Works</h4>
+        <p>Universal appeal. People share motivational content on impulse. AI voiceovers + stock footage + text = complete video in 20 minutes.</p>
+        <h4>AI Workflow</h4>
+        <p>Claude/ChatGPT → quote script → ElevenLabs voiceover → CapCut edit with stock footage → post</p>
+      </div>
+      <div>
+        <h4>Example Pages</h4>
+        <p>Goalcast, Jay Shetty, Motivational Doc</p>
+        <h4>Sub-niches</h4>
+        <ul>
+          <li>Success mindset</li>
+          <li>Entrepreneurship quotes</li>
+          <li>Self-improvement</li>
+          <li>Resilience stories</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+      <div><span class="tag tag-green">#2 Highest Viral</span><h3 style="margin-top:8px">📖 Storytelling / True Stories</h3></div>
+      <div style="text-align:right"><span class="money-amount" style="font-size:1.1rem">$1,000–$8,000/mo</span><br><span style="font-size:11px;color:var(--text3)">income potential</span></div>
+    </div>
+    <div class="two-col" style="margin-top:12px">
+      <div>
+        <h4>Why It Works</h4>
+        <p>Stories hook people emotionally. Facebook's algorithm rewards completion rate — stories that build suspense get 80%+ watch time. Very high share rates.</p>
+        <h4>AI Workflow</h4>
+        <p>Claude → write 3-act story → ElevenLabs narration → Kling/Runway AI scenes → CapCut assembly</p>
+      </div>
+      <div>
+        <h4>Sub-niches</h4>
+        <ul>
+          <li>Crime/mystery stories</li>
+          <li>Heartwarming true stories</li>
+          <li>Historical events retold</li>
+          <li>Survival stories</li>
+          <li>Rags-to-riches bios</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div><span class="tag tag-blue">#3 Easiest to Start</span><h3 style="margin-top:8px">💎 Luxury Lifestyle</h3></div>
+    <p>Show mansions, supercars, yachts, watches, jets. All AI-generated. People aspire and share. Zero personal branding needed. Very easy to produce with AI image/video generators.</p>
+    <div class="workflow">
+      <div class="workflow-step">Midjourney/Flux prompt</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">AI mansion/car image</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">Kling animates it</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">CapCut + music</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">Post</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div><span class="tag tag-amber">#4 Best Retention</span><h3 style="margin-top:8px">🐾 Animals (AI-generated)</h3></div>
+    <p>AI-generated cute, funny, or fantasy animals get insane share rates. Great for beginners because the content almost sells itself. Easy with tools like Kling, Pika, and Canva AI.</p>
+  </div>
+
+  <div class="card">
+    <div><span class="tag tag-purple">#5 Best Long-term</span><h3 style="margin-top:8px">🔬 Amazing Facts / Trivia</h3></div>
+    <p>"Did you know" style content. Quick to make with AI, high share rate, builds loyal audience that wants more. Great hook: "Fact #47 will blow your mind…"</p>
+  </div>
+
+  <div class="highlight-green">
+    <strong>Beginner Recommendation:</strong> Start with <strong>Motivational</strong> or <strong>Luxury Lifestyle</strong>. These are the easiest to produce with AI and have the most consistent sharing behavior. Once you hit 1,000 followers, consider adding a second page in Storytelling.
+  </div>
+</section>
+
+<!-- PHASE 2: PAGE SETUP -->
+<section class="section" id="phase2">
+  <div class="section-header">
+    <div class="phase-num">2</div>
+    <div>
+      <h2>Facebook Page Setup</h2>
+      <p>Set up your page the right way from day one</p>
+    </div>
+  </div>
+
+  <h3>Step-by-Step Page Creation</h3>
+  <ol class="step-list">
+    <li>Go to <strong>facebook.com</strong> and log in to your personal account (you need one to create a Page — it stays private).</li>
+    <li>Click <strong>"Pages"</strong> in the left sidebar, then click <strong>"Create new Page"</strong>.</li>
+    <li>Enter your Page name, category, and a short bio. Click <strong>"Create Page"</strong>.</li>
+    <li>Upload a <strong>profile photo</strong> (logo or icon — 170x170px). Upload a <strong>cover photo</strong> (851x315px).</li>
+    <li>Click <strong>"Edit Page Info"</strong> — fill in your bio, website (if any), and contact info.</li>
+    <li>Go to <strong>facebook.com/creatorstudio</strong> or <strong>business.facebook.com</strong> to access Meta Business Suite.</li>
+    <li>Connect your new Page to Meta Business Suite for scheduling and analytics.</li>
+    <li>Enable <strong>Reels</strong> by going to Page Settings → Content → ensure Reels are enabled.</li>
+  </ol>
+
+  <h3>Page Name Formula</h3>
+  <div class="highlight">
+    <strong>Formula:</strong> [Niche Keyword] + [Emotion/Action] + [Optional: Audience Word]<br><br>
+    Examples:<br>
+    • <strong>Daily Success Drive</strong> (Motivational)<br>
+    • <strong>True Crime Files</strong> (Storytelling)<br>
+    • <strong>Luxury Life Vision</strong> (Luxury)<br>
+    • <strong>Mind-Blowing Facts</strong> (Facts)<br>
+    • <strong>AI Animal World</strong> (Animals)<br><br>
+    <strong>Rules:</strong> Easy to spell, easy to say, 2–4 words, no numbers if possible, not trademarked.
+  </div>
+
+  <h3>Page Optimization Checklist</h3>
+  <ul class="checklist">
+    <li>Page name includes your main niche keyword</li>
+    <li>Profile photo is clean logo (square, 170x170px minimum)</li>
+    <li>Cover photo is branded and shows what your page is about</li>
+    <li>Bio is exactly 255 characters, includes niche keyword + CTA ("Follow for daily [niche]")</li>
+    <li>Category set correctly (e.g., "Media/News Company", "Personal Blog", "Entertainment")</li>
+    <li>Website linked (even a simple Linktree is fine)</li>
+    <li>Action button set (e.g., "Follow", "Send Message")</li>
+    <li>Page username set to match page name (e.g., @DailySuccessDrive)</li>
+    <li>At least 3 pinned Reels visible on your profile before launching</li>
+    <li>Privacy settings reviewed — page is Public</li>
+  </ul>
+
+  <h3>Free Logo & Branding Tools</h3>
+  <div class="card-grid-3">
+    <div class="tool-card">
+      <div class="tool-name">Canva (Free)</div>
+      <div class="tool-type">Logo + Cover</div>
+      <p>Best beginner tool. Use "Logo" template. Choose icon + font. Download as PNG transparent background.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Looka.com</div>
+      <div class="tool-type">AI Logo Generator</div>
+      <p>Enter page name, pick style. AI generates professional logos. Free preview, paid download (~$20 one-time).</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Adobe Express</div>
+      <div class="tool-type">Free Tier</div>
+      <p>Strong free tier, Facebook cover templates built-in. Great for quick branded covers.</p>
+    </div>
+  </div>
+
+  <h3>Bio Template</h3>
+  <div class="card" style="font-family:monospace;font-size:13px;">
+    <span style="color:var(--accent3)">// Template (fill in brackets):</span><br><br>
+    🔥 [What you post] every day<br>
+    [Benefit sentence — what viewer gains]<br>
+    👇 Follow for daily [niche keyword]<br><br>
+    <span style="color:var(--text3)">// Example (Motivational):</span><br><br>
+    🔥 Daily motivation to fuel your success<br>
+    Helping you stay focused, driven & unstoppable<br>
+    👇 Follow for daily motivation that hits different
+  </div>
+
+  <h3>SEO Optimization Tips</h3>
+  <ul>
+    <li>Use your niche keyword in: Page name, username, bio (2–3 times), and video captions</li>
+    <li>Facebook indexes captions and descriptions for search — write naturally but keyword-rich</li>
+    <li>Use hashtags: 3–5 relevant hashtags per Reel (not 30 — that looks spammy)</li>
+    <li>Your page username becomes facebook.com/[username] — choose it like a URL</li>
+    <li>Post consistently — Facebook's algorithm rewards active pages with more reach</li>
+  </ul>
+</section>
+
+<!-- PHASE 3: AI VIDEO SYSTEM -->
+<section class="section" id="phase3">
+  <div class="section-header">
+    <div class="phase-num">3</div>
+    <div>
+      <h2>AI Video Creation System</h2>
+      <p>Complete workflows for every type of AI-generated Reel</p>
+    </div>
+  </div>
+
+  <h3>The AI Tool Stack Explained</h3>
+  <div class="card-grid">
+    <div class="tool-card">
+      <div class="tool-name">ChatGPT / Claude</div>
+      <div class="tool-type">Script & Idea AI</div>
+      <p>Generate scripts, hooks, captions, and content ideas. Claude is better for storytelling; ChatGPT for short punchy scripts.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Canva</div>
+      <div class="tool-type">Design + Simple Video</div>
+      <p>Create image-based Reels, add text overlays, simple animations. Best for facts/quote videos. Has free AI image generation.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">CapCut</div>
+      <div class="tool-type">Video Editor (Free)</div>
+      <p>Best free video editor. Auto-captions, music library, AI features, templates. Essential for all Reels editing. Use on phone or desktop.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Kling AI</div>
+      <div class="tool-type">AI Video Generator</div>
+      <p>Text-to-video and image-to-video. Best for realistic scenes. Free tier available. Create 5-10 second clips that look cinematic.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Veo (Google)</div>
+      <div class="tool-type">AI Video Generator</div>
+      <p>Google's AI video tool. Excellent quality. Access through Google Labs / VideoFX. Best for nature, realistic scenes.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Runway ML</div>
+      <div class="tool-type">AI Video Generator</div>
+      <p>Professional AI video. Gen-3 model creates stunning clips. Free tier (125 credits/month). Best for cinematic content.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Pika Labs</div>
+      <div class="tool-type">AI Video Generator</div>
+      <p>Image-to-video, text-to-video. Great for animating still AI images. Free tier available. Good for creative/fantasy content.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">ElevenLabs</div>
+      <div class="tool-type">AI Voice Generator</div>
+      <p>Best AI voiceover tool. Very realistic voices. Free tier: 10,000 characters/month. Paid: $5/month for 30,000 chars. Essential for faceless content.</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Best for beginners:</strong> Start with CapCut + ElevenLabs + Claude. This combo costs $0 and can produce professional-looking Reels in under 30 minutes.
+  </div>
+
+  <h3>Workflow 1: Faceless Motivational Video (Beginner)</h3>
+  <div class="card">
+    <p><em>Time: 20–30 min per video | Tools: Claude + ElevenLabs + CapCut | Cost: $0</em></p>
+    <div class="workflow">
+      <div class="workflow-step">1. Claude: Generate quote script</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">2. ElevenLabs: Create voiceover</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">3. CapCut: Import voiceover</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">4. Add stock footage background</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">5. Add captions (auto)</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">6. Add music</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">7. Export & post</div>
+    </div>
+    <h4>Detailed Steps</h4>
+    <ol>
+      <li><strong>Script (Claude):</strong> Prompt: "Write a 60-second motivational script about [topic]. Start with a powerful hook. Include 3 key points. End with a CTA to follow for more."</li>
+      <li><strong>Voiceover (ElevenLabs):</strong> Go to elevenlabs.io → Text to Speech → paste script → choose voice (Rachel or Adam work well) → download MP3</li>
+      <li><strong>Edit (CapCut):</strong> New project → import MP3 → add background video from CapCut's library (search "nature", "city", "success") → add auto-captions → pick font style (bold, high-contrast)</li>
+      <li><strong>Music:</strong> CapCut music library → search "motivational" → reduce to 20% volume under voiceover</li>
+      <li><strong>Export:</strong> 1080×1920 (vertical), 30fps, highest quality</li>
+    </ol>
+  </div>
+
+  <h3>Workflow 2: AI Story Video (Intermediate)</h3>
+  <div class="card">
+    <p><em>Time: 45–60 min | Tools: Claude + ElevenLabs + Kling + CapCut | Cost: $0–5</em></p>
+    <div class="workflow">
+      <div class="workflow-step">1. Claude: Write 3-act story</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">2. Claude: Write scene descriptions</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">3. Kling: Generate video clips</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">4. ElevenLabs: Narration audio</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">5. CapCut: Assemble + captions</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">6. Add music + SFX</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">7. Export</div>
+    </div>
+    <h4>Story Structure Template</h4>
+    <ul>
+      <li><strong>Hook (0–3 sec):</strong> "What happened next shocked everyone…"</li>
+      <li><strong>Setup (3–15 sec):</strong> Who, where, situation</li>
+      <li><strong>Rising action (15–45 sec):</strong> Problem unfolds, tension builds</li>
+      <li><strong>Climax (45–55 sec):</strong> The shocking/emotional moment</li>
+      <li><strong>Resolution (55–60 sec):</strong> Outcome + CTA</li>
+    </ul>
+  </div>
+
+  <h3>Workflow 3: AI-Generated Character Video</h3>
+  <div class="card">
+    <p><em>Time: 60–90 min | Tools: Midjourney/Leonardo + Kling + ElevenLabs + CapCut | Cost: $5–15</em></p>
+    <ol>
+      <li>Generate a consistent character with Midjourney or Leonardo AI (use "seed" to keep character consistent)</li>
+      <li>Create 5–8 scene images of character in different situations</li>
+      <li>Use Kling image-to-video to animate each image (3–5 sec clips)</li>
+      <li>Write dialogue/narration in Claude, voice with ElevenLabs</li>
+      <li>Assemble in CapCut, add music, captions, SFX</li>
+    </ol>
+  </div>
+
+  <h3>Workflow 4: Facts Video (Easiest)</h3>
+  <div class="card">
+    <p><em>Time: 15–20 min | Tools: Claude + Canva + ElevenLabs | Cost: $0</em></p>
+    <div class="workflow">
+      <div class="workflow-step">Claude: 5 mind-blowing facts</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">Canva: Animated text slides</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">ElevenLabs: Voiceover</div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-step">Export as video</div>
+    </div>
+  </div>
+
+  <h3>Workflow 5: Luxury Lifestyle Video</h3>
+  <div class="card">
+    <p><em>Time: 30–40 min | Tools: Kling or Pika + CapCut + music | Cost: $0–5</em></p>
+    <ol>
+      <li>Prompt Kling/Pika: "cinematic 4K aerial shot of a white mega-mansion with infinity pool overlooking the ocean at golden hour, ultra-realistic"</li>
+      <li>Generate 5–8 clips of different luxury scenes (cars, jets, watches, yachts)</li>
+      <li>Assemble in CapCut with smooth transitions</li>
+      <li>Add text overlay: "This could be your life if…"</li>
+      <li>Use cinematic music from CapCut or Epidemic Sound</li>
+    </ol>
+  </div>
+
+  <h3>Workflow 6: AI Animal Video</h3>
+  <div class="card">
+    <p><em>Time: 25–35 min | Tools: Kling + CapCut | Cost: $0–3</em></p>
+    <p>Prompt examples for Kling: "A fluffy golden retriever puppy playing in autumn leaves, cinematic, slow motion" | "A baby elephant learning to walk, ultra-realistic, heartwarming"</p>
+    <p>Generate 6–10 clips, assemble in CapCut with emotional music, add text reactions ("Look at his face 😭"), post with emotionally-charged caption.</p>
+  </div>
+
+  <h3>AI Prompt Templates for Video Generation</h3>
+  <div class="card">
+    <h4>Kling / Runway / Pika Prompt Formula</h4>
+    <div style="font-family:monospace;font-size:13px;color:var(--text);background:var(--bg3);padding:14px;border-radius:8px;margin-top:8px;">
+      [Subject] + [Action] + [Setting] + [Lighting] + [Camera style] + [Quality modifier]<br><br>
+      Example: "A young entrepreneur working at his desk, looking determined, modern office with city view at night, warm ambient lighting, close-up camera slowly zooming in, cinematic 4K ultra-realistic"
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 4: VIRAL FRAMEWORK -->
+<section class="section" id="phase4">
+  <div class="section-header">
+    <div class="phase-num">4</div>
+    <div>
+      <h2>Viral Facebook Reels Framework</h2>
+      <p>The algorithm, hooks, structures, and formulas that drive viral growth</p>
+    </div>
+  </div>
+
+  <h3>How the Facebook Reels Algorithm Works</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Watch Time %</h3>
+      <p>If 70%+ of viewers watch to the end, Facebook pushes your Reel to new audiences. This is the #1 signal. Design every video to be watched completely.</p>
+    </div>
+    <div class="card">
+      <h3>Shares</h3>
+      <p>Shares are the strongest signal. When someone shares, Facebook sees your content as "share-worthy" and distributes it more aggressively. Design content people will share.</p>
+    </div>
+    <div class="card">
+      <h3>Saves</h3>
+      <p>People save content they find valuable. High save rate = high-value content signal. Facts, tips, and how-tos get saved the most.</p>
+    </div>
+    <div class="card">
+      <h3>Comments</h3>
+      <p>Comments trigger more distribution. Ask questions in your video. Controversial statements, relatable moments, and "tag someone who…" CTAs drive comments.</p>
+    </div>
+    <div class="card">
+      <h3>Replays</h3>
+      <p>If people watch your video more than once, it signals the content is highly engaging. Pack info into short videos to earn replays.</p>
+    </div>
+    <div class="card">
+      <h3>First 3 Seconds</h3>
+      <p>Facebook measures "hook rate" — how many people watched past 3 seconds. If your hook loses people, the Reel won't be distributed. This is why hooks are critical.</p>
+    </div>
+  </div>
+
+  <h3>Video Length Strategy</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>15-Second Videos</h4>
+      <p><strong>Best for:</strong> Quick facts, punchy quotes, product reveals<br>
+      <strong>Structure:</strong> Hook (0–3s) → Point (3–12s) → CTA (12–15s)<br>
+      <strong>Goal:</strong> 100% watch-through rate</p>
+    </div>
+    <div class="card">
+      <h4>30-Second Videos</h4>
+      <p><strong>Best for:</strong> Storytelling, tutorials, reveals<br>
+      <strong>Structure:</strong> Hook → Setup → Build → Payoff → CTA<br>
+      <strong>Goal:</strong> 75%+ watch-through rate</p>
+    </div>
+    <div class="card">
+      <h4>60-Second Videos</h4>
+      <p><strong>Best for:</strong> Full stories, lists (5 facts), how-tos<br>
+      <strong>Structure:</strong> Hook → 3–5 beats → Strong ending → CTA<br>
+      <strong>Goal:</strong> 60%+ watch-through rate</p>
+    </div>
+    <div class="card">
+      <h4>90-Second Videos</h4>
+      <p><strong>Best for:</strong> Deep stories, character narratives, documentaries<br>
+      <strong>Structure:</strong> Hook → 3-act story → Resolution → CTA<br>
+      <strong>Goal:</strong> 50%+ watch-through rate</p>
+    </div>
+  </div>
+
+  <h3>50 Viral Hook Templates</h3>
+  <p>Use these exact formulas in the first 1–3 seconds of your video:</p>
+  <div class="hooks-grid">
+    <div class="hook-item">"Nobody talks about this, but…"</div>
+    <div class="hook-item">"I was today years old when I found out…"</div>
+    <div class="hook-item">"Stop scrolling — you need to see this"</div>
+    <div class="hook-item">"This man went from broke to billionaire in 3 years"</div>
+    <div class="hook-item">"The richest people all have this one habit"</div>
+    <div class="hook-item">"What they don't teach you in school about money"</div>
+    <div class="hook-item">"Wait for what happens at the end…"</div>
+    <div class="hook-item">"If you're having a bad day, watch this"</div>
+    <div class="hook-item">"This animal does something nobody expected"</div>
+    <div class="hook-item">"The #1 mistake smart people make with [topic]"</div>
+    <div class="hook-item">"Scientists just discovered something terrifying"</div>
+    <div class="hook-item">"5 facts about [topic] that will change how you see the world"</div>
+    <div class="hook-item">"She had $47 in her account. 2 years later…"</div>
+    <div class="hook-item">"This is what [famous place] looks like now"</div>
+    <div class="hook-item">"Your brain does something weird when you see this"</div>
+    <div class="hook-item">"The strategy the wealthy use that nobody talks about"</div>
+    <div class="hook-item">"Most people don't know this about [topic]"</div>
+    <div class="hook-item">"What this dog does every morning will make you cry"</div>
+    <div class="hook-item">"In 1987, something happened that changed everything"</div>
+    <div class="hook-item">"Watch this whenever you feel like giving up"</div>
+  </div>
+
+  <h3>50 Content Ideas by Niche</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4>Motivational (10 ideas)</h4>
+      <ol>
+        <li>"The Mamba Mentality explained in 60 seconds"</li>
+        <li>"What Elon Musk does before 6am every day"</li>
+        <li>"5 habits of people who never give up"</li>
+        <li>"The mindset shift that changes everything"</li>
+        <li>"What discipline really looks like at 4am"</li>
+        <li>"The most motivating speech you'll hear today"</li>
+        <li>"Why most people stay poor (mindset)"</li>
+        <li>"The story of how [famous person] came back from nothing"</li>
+        <li>"You're closer than you think — keep going"</li>
+        <li>"The 1% rule: why small habits matter"</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>Luxury Lifestyle (10 ideas)</h4>
+      <ol>
+        <li>"The most expensive house in Dubai"</li>
+        <li>"What $100M buys you in Monaco"</li>
+        <li>"A day on a private superyacht"</li>
+        <li>"The world's most expensive hotels"</li>
+        <li>"Supercars that most people never see"</li>
+        <li>"How billionaires travel differently"</li>
+        <li>"The most expensive watches in the world"</li>
+        <li>"What a $50M penthouse looks like inside"</li>
+        <li>"Private jet cabins that will blow your mind"</li>
+        <li>"The most exclusive clubs in the world"</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>Storytelling (10 ideas)</h4>
+      <ol>
+        <li>"The man who survived Auschwitz twice"</li>
+        <li>"She was told she'd never walk again. Then…"</li>
+        <li>"The 127-hour survival story (retold)"</li>
+        <li>"How a 10-year-old saved her family"</li>
+        <li>"The woman who escaped North Korea"</li>
+        <li>"He lost everything at 60. Built it back at 65"</li>
+        <li>"The dog who waited 9 years for his owner"</li>
+        <li>"The most mysterious disappearance in history"</li>
+        <li>"What really happened on the Titanic"</li>
+        <li>"The soldier who fought WWII for 29 years"</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>Animals (10 ideas)</h4>
+      <ol>
+        <li>"Baby animals seeing rain for the first time"</li>
+        <li>"This dog recognized his soldier dad after 2 years"</li>
+        <li>"The most loyal animals in the world"</li>
+        <li>"Animals that can do things humans can't"</li>
+        <li>"What animals think when they look in a mirror"</li>
+        <li>"The baby elephant who lost his mother"</li>
+        <li>"Friendships between different animal species"</li>
+        <li>"The wolf that was raised by humans"</li>
+        <li>"Why dolphins are smarter than we thought"</li>
+        <li>"Animals that have never been filmed before"</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>30 CTA Templates</h3>
+  <div class="card">
+    <h4>For Follows</h4>
+    <ul>
+      <li>"Follow for more like this — posted daily"</li>
+      <li>"Hit follow — I post [niche] every single day"</li>
+      <li>"New content every day — follow so you don't miss it"</li>
+    </ul>
+    <h4>For Comments</h4>
+    <ul>
+      <li>"Comment [word] if this hit you differently today"</li>
+      <li>"Tag someone who needs to see this right now"</li>
+      <li>"What's your reaction? Drop it in the comments"</li>
+      <li>"Tell me: did you know this before? Comment YES or NO"</li>
+    </ul>
+    <h4>For Shares</h4>
+    <ul>
+      <li>"Share this with someone who needs this today"</li>
+      <li>"Send this to a friend who loves [niche]"</li>
+      <li>"Share if this gave you chills"</li>
+    </ul>
+    <h4>For Saves</h4>
+    <ul>
+      <li>"Save this — you'll want to watch it again"</li>
+      <li>"Bookmark this for when you need motivation"</li>
+    </ul>
+  </div>
+
+  <h3>6 Storytelling Frameworks</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>The Transformation Arc</h4>
+      <p>Before → Struggle → Turning point → After. Works for success stories, weight loss, business.</p>
+    </div>
+    <div class="card">
+      <h4>The Mystery Reveal</h4>
+      <p>Strange discovery → Investigation → Shocking truth → Implication. Works for history, facts, true crime.</p>
+    </div>
+    <div class="card">
+      <h4>The Underdog Story</h4>
+      <p>Nobody believed them → They faced obstacles → They kept going → They won. Universal and emotional.</p>
+    </div>
+    <div class="card">
+      <h4>The "Did You Know" Cascade</h4>
+      <p>Fact 1 → Fact 2 (building on 1) → Fact 3 (even more surprising) → "And the last one will blow your mind." Creates momentum.</p>
+    </div>
+    <div class="card">
+      <h4>The False Promise Flip</h4>
+      <p>Setup that seems to go one way → Unexpected turn → Conclusion the viewer didn't predict. High engagement.</p>
+    </div>
+    <div class="card">
+      <h4>The Emotional Anchor</h4>
+      <p>Open with relatable pain/feeling → Tell story → Connect story to universal truth → Inspire action. Great for motivational.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 5: AUTOMATION -->
+<section class="section" id="phase5">
+  <div class="section-header">
+    <div class="phase-num">5</div>
+    <div>
+      <h2>Content Automation System</h2>
+      <p>Automate idea generation, scripting, scheduling, and tracking</p>
+    </div>
+  </div>
+
+  <h3>What Can Be Automated (and What Can't)</h3>
+  <div class="two-col">
+    <div class="highlight-green">
+      <strong>✅ Can Be Automated</strong>
+      <ul style="margin:8px 0 0;">
+        <li>Idea generation (Claude + Sheets)</li>
+        <li>Script writing (Claude prompts)</li>
+        <li>Voiceover generation (ElevenLabs API)</li>
+        <li>Content calendar management</li>
+        <li>Scheduling (Meta Business Suite)</li>
+        <li>Performance tracking</li>
+        <li>Caption writing</li>
+        <li>Hashtag research</li>
+      </ul>
+    </div>
+    <div class="highlight-amber">
+      <strong>⚠️ Still Needs Human Input</strong>
+      <ul style="margin:8px 0 0;">
+        <li>Final quality review of AI videos</li>
+        <li>Checking for policy violations</li>
+        <li>Approving what gets published</li>
+        <li>Responding to comments (manual)</li>
+        <li>Creative direction decisions</li>
+        <li>Platform-specific customization</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Automation Tool Overview</h3>
+  <div class="card-grid">
+    <div class="tool-card">
+      <div class="tool-name">Make.com (formerly Integromat)</div>
+      <div class="tool-type">Workflow Automation</div>
+      <p>Connect Claude API → Google Sheets → ElevenLabs. Build multi-step workflows that auto-generate scripts. Free tier: 1,000 ops/month.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Zapier</div>
+      <div class="tool-type">Simple Automation</div>
+      <p>Easier than Make but fewer options. Good for: "When new row in Sheets, send to Claude, save output." Free tier: 100 tasks/month.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Google Sheets</div>
+      <div class="tool-type">Content Database</div>
+      <p>Your content calendar, idea bank, and performance tracker all in one. Free. Use with Make.com to trigger automations.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Meta Business Suite</div>
+      <div class="tool-type">Scheduling + Analytics</div>
+      <p>Schedule Reels up to 30 days ahead. Free. Access at business.facebook.com. Batch schedule your entire week in one session.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Airtable</div>
+      <div class="tool-type">Advanced Content CMS</div>
+      <p>Better than Sheets for managing multiple pages. Track: idea → script → video → review → scheduled → posted. Free tier available.</p>
+    </div>
+  </div>
+
+  <h3>Core Automation Flow: Content Pipeline</h3>
+  <div class="card" style="overflow-x:auto;">
+    <h4>Daily Content Automation (Beginner Level — Free)</h4>
+    <div class="workflow" style="flex-direction:column;align-items:flex-start;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge badge-purple">Step 1</span>
+        <div class="workflow-step">Google Sheets: New idea row entered</div>
+        <div class="workflow-arrow">triggers</div>
+        <div class="workflow-step">Make.com scenario</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+        <span class="badge badge-blue">Step 2</span>
+        <div class="workflow-step">Make sends idea to Claude API</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Claude returns full script</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Saved back to Sheets</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+        <span class="badge badge-green">Step 3</span>
+        <div class="workflow-step">You review script (2 min)</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Copy to ElevenLabs</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Download MP3</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+        <span class="badge badge-purple">Step 4</span>
+        <div class="workflow-step">Edit video in CapCut</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Export</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Upload to Meta Business Suite</div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">Schedule for best time</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Google Sheets Content Calendar Template</h3>
+  <div class="card">
+    <h4>Columns to Set Up</h4>
+    <div style="overflow-x:auto;">
+    <table class="niche-table">
+      <thead>
+        <tr><th>Date</th><th>Niche</th><th>Hook</th><th>Topic</th><th>Script Status</th><th>Video Status</th><th>Scheduled Time</th><th>Views</th><th>Shares</th><th>Follows Gained</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Jan 1</td><td>Motivational</td><td>"Nobody talks about..."</td><td>Morning habits of billionaires</td><td>✅ Done</td><td>✅ Done</td><td>8:00 AM</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Jan 1</td><td>Luxury</td><td>"What $50M buys you..."</td><td>Dubai penthouse tour</td><td>✅ Done</td><td>🔄 In Progress</td><td>12:00 PM</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Jan 2</td><td>Facts</td><td>"I was today years old..."</td><td>Space facts #1</td><td>📝 Needs Review</td><td>⏳ Pending</td><td>8:00 AM</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <h3>Batch Production System (Save Time)</h3>
+  <div class="highlight">
+    <strong>The "Production Day" Method:</strong> Instead of making one video per day, dedicate 1 day per week to batch-creating all 7+ videos for the upcoming week. This is 3× more efficient.<br><br>
+    <strong>Sunday Production Session (3–4 hours):</strong>
+    <ol style="margin-top:8px;">
+      <li>Generate 7 scripts with Claude (30 min)</li>
+      <li>Create all voiceovers in ElevenLabs (45 min)</li>
+      <li>Generate AI video clips for all videos (60 min)</li>
+      <li>Edit all videos in CapCut (60 min)</li>
+      <li>Upload and schedule all 7 in Meta Business Suite (20 min)</li>
+    </ol>
+    Result: Entire week automated. You spend the rest of the week watching analytics and planning next week's content.
+  </div>
+
+  <h3>Claude Prompt Templates for Automation</h3>
+  <div class="card">
+    <div style="font-family:monospace;font-size:13px;color:var(--text);background:var(--bg3);padding:14px;border-radius:8px;">
+      <span style="color:var(--accent3)">// SCRIPT GENERATION PROMPT</span><br>
+      "You are a viral Facebook Reels scriptwriter specializing in [NICHE]. Write a [LENGTH]-second script on the topic: [TOPIC]. Requirements: 1) Open with this exact hook: [HOOK]. 2) Write in a conversational, engaging tone. 3) Include exactly [N] key points or facts. 4) End with this CTA: [CTA]. 5) Format: plain text, no stage directions, only the spoken words. Maximum [WORD COUNT] words."<br><br>
+      <span style="color:var(--accent3)">// IDEA GENERATION PROMPT</span><br>
+      "Generate 20 unique Facebook Reels video ideas for a [NICHE] page. Each idea must: be highly shareable, appeal to [TARGET AUDIENCE], work as a [LENGTH]-second video, and have a built-in curiosity gap. Format as a numbered list. Each item: [Hook sentence] - [Topic description]"
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 6: POSTING STRATEGY -->
+<section class="section" id="phase6">
+  <div class="section-header">
+    <div class="phase-num">6</div>
+    <div>
+      <h2>Posting Strategy</h2>
+      <p>How often, when, and how to identify winning content</p>
+    </div>
+  </div>
+
+  <h3>Posting Frequency Recommendations</h3>
+  <div class="card-grid">
+    <div class="card" style="border-color:rgba(74,222,128,0.3)">
+      <h4>Month 1 (Testing)</h4>
+      <div class="money-amount" style="font-size:1.4rem">1–2 / day</div>
+      <p>Focus on learning what works. Post 1 Reel minimum, 2 if you can manage. Test different hooks, lengths, and topics. Analyze weekly.</p>
+    </div>
+    <div class="card" style="border-color:rgba(79,195,247,0.3)">
+      <h4>Month 2 (Growth)</h4>
+      <div class="money-amount" style="font-size:1.4rem">2–3 / day</div>
+      <p>Scale up production after finding what works. Double down on your best-performing content format. Consistency is critical here.</p>
+    </div>
+    <div class="card" style="border-color:rgba(167,139,250,0.3)">
+      <h4>Month 3+ (Scale)</h4>
+      <div class="money-amount" style="font-size:1.4rem">3–5 / day</div>
+      <p>With automation in place, scale to maximum volume. Each additional post increases your chances of a viral hit. Build a content queue buffer.</p>
+    </div>
+  </div>
+
+  <h3>Best Posting Times (Philippine Time)</h3>
+  <p>For a global English audience (US, UK, Australia dominate Facebook traffic):</p>
+  <div class="card-grid-3">
+    <div class="card"><h4>🌅 Morning Post</h4><p><strong>6:00–8:00 PM PHT</strong><br>(6–8 AM US Eastern)</p></div>
+    <div class="card"><h4>☀️ Midday Post</h4><p><strong>12:00–2:00 AM PHT</strong><br>(12 PM US Eastern)</p></div>
+    <div class="card"><h4>🌙 Evening Post</h4><p><strong>8:00–11:00 PM PHT</strong><br>(8–11 AM US Pacific)</p></div>
+  </div>
+  <p><em>Note: Check your own page's Insights after 2 weeks — your specific audience will show you the best times for your page.</em></p>
+
+  <h3>How to Identify Winning Content</h3>
+  <div class="card">
+    <h4>Check These Metrics After 48 Hours</h4>
+    <table class="niche-table">
+      <thead><tr><th>Metric</th><th>Average</th><th>Good</th><th>Winner 🔥</th></tr></thead>
+      <tbody>
+        <tr><td>Views</td><td>&lt;1K</td><td>1K–10K</td><td>10K+</td></tr>
+        <tr><td>Watch Time %</td><td>&lt;40%</td><td>40–60%</td><td>65%+</td></tr>
+        <tr><td>Share Rate</td><td>&lt;0.5%</td><td>1–2%</td><td>3%+</td></tr>
+        <tr><td>Follows from Reel</td><td>&lt;10</td><td>10–50</td><td>100+</td></tr>
+        <tr><td>Comments</td><td>&lt;5</td><td>10–30</td><td>50+</td></tr>
+      </tbody>
+    </table>
+    <h4 style="margin-top:12px">What to do with Winners</h4>
+    <ul>
+      <li>Immediately create 5 more videos on the same topic/format</li>
+      <li>Analyze: What was the hook? Length? Music? Topic? Duplicate the formula</li>
+      <li>Repost the winner 30 days later with slight edits (new intro)</li>
+    </ul>
+  </div>
+
+  <h3>30-Day Content Calendar</h3>
+  <p>Week-by-week themes for a Motivational page (adapt for your niche):</p>
+  <div class="card">
+    <table class="niche-table">
+      <thead><tr><th>Week</th><th>Theme</th><th>Content Mix</th><th>Goal</th></tr></thead>
+      <tbody>
+        <tr><td>Week 1</td><td>Foundations</td><td>50% quotes, 50% habit tips</td><td>Find your best hook style</td></tr>
+        <tr><td>Week 2</td><td>Stories</td><td>50% success stories, 50% morning routines</td><td>Test long vs short format</td></tr>
+        <tr><td>Week 3</td><td>Mindset</td><td>50% philosophy, 50% money mindset</td><td>Scale what worked in weeks 1–2</td></tr>
+        <tr><td>Week 4</td><td>Best-of Remix</td><td>Remake your 3 best-performing videos with new hooks</td><td>Drive to 1K followers</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>90-Day Milestones</h3>
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <div class="milestone">Day 7</div>
+      <h4>First 100 Followers</h4>
+      <p>Post 1–2 Reels/day. Goal is to test hooks and find your voice. Don't worry about views yet.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Day 14</div>
+      <h4>First 500 Followers</h4>
+      <p>You should have 1–2 Reels with 1,000+ views. Analyze what they had in common. Double down.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Day 30</div>
+      <h4>1,000 Followers</h4>
+      <p>Start scheduling batches. Automation workflow should be in place. 1–2 videos per day minimum.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Day 45</div>
+      <h4>2,500 Followers</h4>
+      <p>Scale to 2–3 Reels/day. Should have at least one video with 10K+ views. Apply for Stars if eligible.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Day 60</div>
+      <h4>5,000 Followers</h4>
+      <p>Eligible for most Facebook monetization programs. First affiliate links added to bio. First $ potentially earned.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Day 90</div>
+      <h4>10,000+ Followers</h4>
+      <p>Multiple revenue streams active. Consider second page. Sponsorship inquiries may start arriving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 7: MONETIZATION -->
+<section class="section" id="phase7">
+  <div class="section-header">
+    <div class="phase-num">7</div>
+    <div>
+      <h2>Facebook Monetization</h2>
+      <p>Every revenue stream explained — requirements, timeline, and income potential</p>
+    </div>
+  </div>
+
+  <h3>All Facebook Monetization Methods</h3>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+      <div><span class="tag tag-green">Fastest to qualify</span><h3 style="margin-top:8px">🌟 Facebook Stars</h3></div>
+      <div class="money-amount" style="font-size:1.2rem">$50–$500/mo early</div>
+    </div>
+    <div class="two-col" style="margin-top:12px">
+      <div>
+        <h4>Requirements</h4>
+        <ul>
+          <li>1,000 followers on your Page</li>
+          <li>Comply with Partner Monetization Policies</li>
+          <li>Be in an eligible country/region</li>
+          <li>18 years or older</li>
+        </ul>
+      </div>
+      <div>
+        <h4>How It Works</h4>
+        <p>Viewers send you Stars (virtual tips) during Reels and live videos. 1 Star = $0.01 USD. Build a loyal audience and ask for Stars in your videos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+      <div><span class="tag tag-blue">Main income source</span><h3 style="margin-top:8px">📺 In-Stream Ads / Ads on Reels</h3></div>
+      <div class="money-amount" style="font-size:1.2rem">$100–$3,000/mo</div>
+    </div>
+    <div class="two-col" style="margin-top:12px">
+      <div>
+        <h4>Requirements</h4>
+        <ul>
+          <li>5,000 followers</li>
+          <li>60,000 total minutes watched in last 60 days</li>
+          <li>5 active video uploads</li>
+          <li>Content must be advertiser-friendly</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Income Calculation</h4>
+        <p>RPM (Revenue per 1,000 views) = $1–$10 depending on niche. Finance/Business niches earn $5–$10 RPM. Entertainment/motivational = $1–$3 RPM.</p>
+        <p>At 1M views/month with $2 RPM = $2,000/month from ads alone.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+      <div><span class="tag tag-purple">Highest income potential</span><h3 style="margin-top:8px">🤝 Affiliate Marketing</h3></div>
+      <div class="money-amount" style="font-size:1.2rem">$200–$5,000/mo</div>
+    </div>
+    <div class="two-col" style="margin-top:12px">
+      <div>
+        <h4>How It Works</h4>
+        <p>Promote other companies' products in your Reels or bio. Earn 5–50% commission per sale. No follower minimum to start.</p>
+      </div>
+      <div>
+        <h4>Best Affiliate Programs by Niche</h4>
+        <ul>
+          <li><strong>Motivational:</strong> Audible, MasterClass, Coursera</li>
+          <li><strong>Finance:</strong> Robinhood, Webull, credit cards</li>
+          <li><strong>Health:</strong> Amazon supplements, fitness apps</li>
+          <li><strong>Tech:</strong> AI tools, web hosting, software</li>
+          <li><strong>Luxury:</strong> Luxury travel sites, fashion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div><span class="tag tag-amber">#3 revenue stream</span><h3 style="margin-top:8px">💼 Sponsorships</h3></div>
+    <p>Brands pay you to feature their product in your Reels. Rates range from $50 per Reel (5K followers) to $5,000+ per Reel (100K+ followers).</p>
+    <p><strong>How to get sponsors:</strong> Create a media kit (1-page PDF with your page stats, audience demographics, engagement rate). Reach out to brands in your niche via email or Instagram DM.</p>
+  </div>
+
+  <div class="card">
+    <div><span class="tag tag-green">Highest margin</span><h3 style="margin-top:8px">📦 Digital Products</h3></div>
+    <p>Create and sell your own: eBooks, templates, courses, presets, Notion dashboards. Keep 100% of revenue. A motivational page can sell a "Morning Routine Planner PDF" for $7–$27 with almost no overhead.</p>
+    <p><strong>Tools:</strong> Gumroad (free to start), Payhip, Stan.store</p>
+  </div>
+
+  <h3>Monetization Roadmap: $0 to $10,000/Month</h3>
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <div class="milestone">Month 1 — $0</div>
+      <h4>Foundation</h4>
+      <p>No monetization yet. Focus 100% on content quality and consistency. Add affiliate link to bio even now — you may get random clicks.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Month 2 — $50–200</div>
+      <h4>First Dollars</h4>
+      <p>Stars enabled (1,000 followers). Affiliate link in bio driving some clicks. Maybe $50–200/month total.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Month 3 — $200–$500</div>
+      <h4>Monetization Begins</h4>
+      <p>In-stream ads enabled (5,000 followers target). Stars + affiliate + possibly first ad revenue. $200–500/month.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Month 4–5 — $500–$2,000</div>
+      <h4>Scaling Revenue</h4>
+      <p>10,000+ followers. Ad RPM improving. First sponsorship deal. Digital product launched. $500–2,000/month.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Month 6–8 — $2,000–$5,000</div>
+      <h4>Multi-Page Operation</h4>
+      <p>Second page launched. Both pages monetized. Automation handling most production. $2,000–5,000/month.</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="milestone">Month 9–12 — $5,000–$10,000+</div>
+      <h4>Full Business</h4>
+      <p>3+ pages, VA hired, full automation, multiple revenue streams. $10,000+/month is achievable but requires consistent execution and some viral wins.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 8: POLICY COMPLIANCE -->
+<section class="section" id="phase8">
+  <div class="section-header">
+    <div class="phase-num">8</div>
+    <div>
+      <h2>Facebook Policy Compliance</h2>
+      <p>Critical — understand this before posting anything</p>
+    </div>
+  </div>
+
+  <div class="highlight-red">
+    <strong>⚠️ WARNING:</strong> Facebook aggressively removes monetization from pages that violate policies. Read this section carefully. One policy violation can result in permanent demonetization or page removal.
+  </div>
+
+  <h3>Key Policy Areas</h3>
+
+  <div class="rule-item">
+    <div class="rule-icon">🤖</div>
+    <div class="rule-content">
+      <h5>AI-Generated Content Policy</h5>
+      <p>Facebook (Meta) requires you to <strong>disclose AI-generated content</strong> that could be mistaken for real people, events, or places — especially if it's realistic. Use Meta's AI labeling tool or add "AI-generated" in your caption. Fantasy animals and clearly stylized content doesn't need labeling, but realistic human faces, voices, or news-style videos do.</p>
+    </div>
+  </div>
+
+  <div class="rule-item">
+    <div class="rule-icon">📋</div>
+    <div class="rule-content">
+      <h5>Unoriginal / Reused Content Policy</h5>
+      <p>Facebook's #1 reason for demonetization. Do NOT: download other creators' videos and repost, use copyrighted clips without permission, or re-upload the same video multiple times. Your AI-generated content is original by nature — but you must add your own creative elements (script, editing, captions) to qualify as original.</p>
+    </div>
+  </div>
+
+  <div class="rule-item">
+    <div class="rule-icon">🎵</div>
+    <div class="rule-content">
+      <h5>Music & Copyright</h5>
+      <p>ONLY use royalty-free music from: Facebook's Sound Collection (in Creator Studio), CapCut's licensed music library, Epidemic Sound ($15/mo), or Pixabay/Freesound. NEVER use mainstream songs even with "no copyright claimed" in caption. This will trigger muting and monetization loss.</p>
+    </div>
+  </div>
+
+  <div class="rule-item">
+    <div class="rule-icon">🚫</div>
+    <div class="rule-content">
+      <h5>Spam Policies</h5>
+      <p>Don't: post the exact same video more than once in 30 days, buy followers or engagement, use engagement bait ("Like this if you breathe"), post excessively (Facebook may flag 10+ posts/day as spam), or use automation to post (use Meta's own scheduler only).</p>
+    </div>
+  </div>
+
+  <div class="rule-item">
+    <div class="rule-icon">⚙️</div>
+    <div class="rule-content">
+      <h5>Automation Policies</h5>
+      <p>You CAN: use Meta Business Suite to schedule posts, use third-party schedulers that are officially Meta-authorized (Buffer, Hootsuite, Later). You CANNOT: use bots to auto-post, auto-comment, auto-follow/unfollow, or use unofficial API tools that simulate human behavior.</p>
+    </div>
+  </div>
+
+  <div class="rule-item">
+    <div class="rule-icon">💰</div>
+    <div class="rule-content">
+      <h5>Partner Monetization Policies</h5>
+      <p>Your content must be advertiser-friendly: no violent content, no adult content, no misinformation, no hate speech, no medical/health misinformation, no controversial political content. Finance, health, and legal topics have extra scrutiny — always say "not financial/medical advice."</p>
+    </div>
+  </div>
+
+  <h3>Compliance Checklist (Before Every Post)</h3>
+  <ul class="checklist">
+    <li>Video is original content created by me using AI tools, not repurposed from someone else</li>
+    <li>Music used is royalty-free or from Facebook's Sound Collection</li>
+    <li>No copyrighted images, logos, or brand names shown without permission</li>
+    <li>No real people depicted without their consent (especially realistic AI faces)</li>
+    <li>Realistic AI-generated content labeled as "AI-generated" in caption</li>
+    <li>No medical, financial, or legal claims without appropriate disclaimer</li>
+    <li>No engagement bait language ("Share to win", "Like if you agree")</li>
+    <li>Content is not a duplicate of something I've posted recently</li>
+    <li>No misleading thumbnails or titles</li>
+    <li>Caption is factually accurate (especially for facts/history content)</li>
+    <li>No adult, violent, or sensitive content</li>
+  </ul>
+
+  <h3>How to Add AI Disclosure in Your Caption</h3>
+  <div class="card" style="font-family:monospace;font-size:13px;">
+    <span style="color:var(--accent3)">// Simple disclosure template for AI content:</span><br><br>
+    [Your normal caption]<br><br>
+    📌 This video was created using AI-generated visuals and audio.<br><br>
+    <span style="color:var(--accent3)">// For documentary-style content:</span><br><br>
+    Note: The visuals in this video are AI-generated recreations for educational purposes.
+  </div>
+</section>
+
+<!-- PHASE 9: SCALING -->
+<section class="section" id="phase9">
+  <div class="section-header">
+    <div class="phase-num">9</div>
+    <div>
+      <h2>Scaling to Multiple Pages</h2>
+      <p>When and how to multiply your income by running multiple pages</p>
+    </div>
+  </div>
+
+  <h3>When to Start a Second Page</h3>
+  <div class="highlight-green">
+    <strong>The "Ready to Scale" checklist:</strong>
+    <ul style="margin-top:8px">
+      <li>✅ Page 1 has 5,000+ followers</li>
+      <li>✅ Page 1 is producing consistent weekly growth (500+ followers/week)</li>
+      <li>✅ You have a content workflow that runs in under 2 hours/day</li>
+      <li>✅ You have a 30-day content buffer scheduled on Page 1</li>
+      <li>✅ You've identified a second niche that complements or differs from Page 1</li>
+    </ul>
+  </div>
+
+  <h3>Multi-Page Management System</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Meta Business Suite</h4>
+      <p>Manage all pages from one dashboard. Switch between pages easily. Schedule content for all pages in one session. Free, essential tool.</p>
+    </div>
+    <div class="card">
+      <h4>Airtable Database</h4>
+      <p>Create one base per page or one master base with page filter. Track: content ideas, production status, scheduling, performance metrics per page.</p>
+    </div>
+    <div class="card">
+      <h4>Separate Brand Folders</h4>
+      <p>Use Google Drive or Dropbox. Structure: /Page1/ → /Scripts/ /Voiceovers/ /Videos/ /Posted/. Repeat for each page. Prevents cross-contamination.</p>
+    </div>
+  </div>
+
+  <h3>Hiring a Virtual Assistant (VA)</h3>
+  <div class="card">
+    <h4>When to Hire</h4>
+    <p>When you're earning $500+/month and spending more than 3 hours/day on production. A good VA costs $200–$500/month (Philippines-based VAs are excellent and affordable).</p>
+    <h4>What a VA Can Do</h4>
+    <ul>
+      <li>Generate scripts using your Claude prompt templates</li>
+      <li>Create voiceovers in ElevenLabs</li>
+      <li>Basic video editing in CapCut using templates you create</li>
+      <li>Upload and schedule content to Meta Business Suite</li>
+      <li>Track analytics in Google Sheets</li>
+      <li>Respond to comments (with your pre-approved responses)</li>
+    </ul>
+    <h4>Where to Find VAs</h4>
+    <p>OnlineJobs.ph (Philippines-based, excellent quality), Upwork, Fiverr (for one-time projects)</p>
+  </div>
+
+  <h3>SOP: Video Production Standard Operating Procedure</h3>
+  <div class="card" style="font-family:monospace;font-size:12.5px;color:var(--text2);line-height:1.9;">
+    <span style="color:var(--accent3)">DAILY CONTENT PRODUCTION SOP v1.0</span><br><br>
+    <span style="color:var(--text)">STEP 1 — IDEA (5 min)</span><br>
+    - Open content calendar in Google Sheets<br>
+    - Pick today's topic from the ideas backlog<br>
+    - Verify it hasn't been done before<br><br>
+    <span style="color:var(--text)">STEP 2 — SCRIPT (10 min)</span><br>
+    - Paste Claude script prompt with today's topic<br>
+    - Review output, edit for tone/accuracy<br>
+    - Copy final script to Sheets, mark "Script Done"<br><br>
+    <span style="color:var(--text)">STEP 3 — VOICEOVER (5 min)</span><br>
+    - Paste script into ElevenLabs<br>
+    - Select voice [specify default voice name]<br>
+    - Download MP3, name: YYYYMMDD_topic.mp3<br>
+    - Save to /Page1/Voiceovers/<br><br>
+    <span style="color:var(--text)">STEP 4 — VIDEO EDIT (20–30 min)</span><br>
+    - Open CapCut, new project<br>
+    - Import voiceover MP3<br>
+    - Add background clips from [source]<br>
+    - Auto-generate captions, check for errors<br>
+    - Add music at 20% volume<br>
+    - Export: 1080x1920, 30fps<br><br>
+    <span style="color:var(--text)">STEP 5 — UPLOAD (5 min)</span><br>
+    - Go to Meta Business Suite<br>
+    - Upload video to page<br>
+    - Write caption using template<br>
+    - Add hashtags (3–5 only)<br>
+    - Schedule for [time] tomorrow or post now<br>
+    - Mark "Posted" in Google Sheets
+  </div>
+</section>
+
+<!-- TOOL STACK -->
+<section class="section" id="tools">
+  <div class="section-header">
+    <div class="phase-num" style="background:linear-gradient(135deg,#4fc3f7,#2dd4bf)">🛠</div>
+    <div>
+      <h2>Recommended AI Tool Stack</h2>
+      <p>Everything you need, organized by function</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="tool-card">
+      <div class="tool-name">Claude (Anthropic)</div>
+      <div class="tool-type">Script Writing</div>
+      <p>Best for storytelling scripts, long-form narratives, nuanced content. Free tier available. claude.ai</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">ChatGPT (OpenAI)</div>
+      <div class="tool-type">Idea Generation</div>
+      <p>Great for brainstorming 50+ ideas quickly, short punchy scripts. Free tier (GPT-3.5). chatgpt.com</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">ElevenLabs</div>
+      <div class="tool-type">AI Voiceover</div>
+      <p>Best quality AI voices. Free: 10K chars/month. Starter: $5/month. elevenlabs.io</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">CapCut</div>
+      <div class="tool-type">Video Editor</div>
+      <p>Free, feature-rich, mobile + desktop. Auto-captions, music, AI tools. capcut.com</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Kling AI</div>
+      <div class="tool-type">AI Video Generator</div>
+      <p>Best quality AI video. Free tier available. Text-to-video & image-to-video. klingai.com</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Canva</div>
+      <div class="tool-type">Design + Simple Video</div>
+      <p>Logo, cover photos, simple animated Reels. Free tier is very capable. canva.com</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Runway ML</div>
+      <div class="tool-type">AI Video (Advanced)</div>
+      <p>Professional cinematic AI video. Free: 125 credits/month. runwayml.com</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Pika Labs</div>
+      <div class="tool-type">AI Video (Creative)</div>
+      <p>Fun, creative AI video. Great for fantasy and artistic content. Free tier. pika.art</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Meta Business Suite</div>
+      <div class="tool-type">Scheduling + Analytics</div>
+      <p>Official Facebook tool. Schedule posts, view analytics, manage pages. Free. business.facebook.com</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Google Sheets</div>
+      <div class="tool-type">Content Calendar</div>
+      <p>Track content pipeline, performance, and ideas. Free. Connect to Make.com for automation.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Make.com</div>
+      <div class="tool-type">Automation</div>
+      <p>Connect Claude + ElevenLabs + Sheets. Free: 1,000 ops/month. make.com</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Epidemic Sound</div>
+      <div class="tool-type">Royalty-Free Music</div>
+      <p>$15/month for unlimited commercial music. Fully licensed for monetized Facebook content. epidemicsound.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET TIERS -->
+<section class="section" id="budget">
+  <div class="section-header">
+    <div class="phase-num" style="background:linear-gradient(135deg,#4ade80,#2dd4bf)">💰</div>
+    <div>
+      <h2>Budget Tiers</h2>
+      <p>Start for free or invest to accelerate</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card" style="border-top:3px solid var(--green)">
+      <div class="tag tag-green">Free ($0/month)</div>
+      <h3 style="margin-top:10px">Starter Stack</h3>
+      <table class="budget-table" style="margin-top:12px">
+        <tbody>
+          <tr><td>Claude.ai</td><td>Free tier</td></tr>
+          <tr><td>ChatGPT</td><td>Free (GPT-3.5)</td></tr>
+          <tr><td>ElevenLabs</td><td>Free (10K chars)</td></tr>
+          <tr><td>CapCut</td><td>Free</td></tr>
+          <tr><td>Canva</td><td>Free tier</td></tr>
+          <tr><td>Kling AI</td><td>Free tier</td></tr>
+          <tr><td>Facebook Music</td><td>Free</td></tr>
+          <tr><td>Meta Business Suite</td><td>Free</td></tr>
+          <tr><td class="total">Total</td><td class="total">$0/month</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;font-size:13px;color:var(--text3)">Limitation: Limited AI video credits, basic voiceover quality. Still produces solid results.</p>
+    </div>
+
+    <div class="card" style="border-top:3px solid var(--accent2)">
+      <div class="tag tag-blue">Growth ($50/month)</div>
+      <h3 style="margin-top:10px">Early Growth Stack</h3>
+      <table class="budget-table" style="margin-top:12px">
+        <tbody>
+          <tr><td>Claude Pro</td><td>$20/month</td></tr>
+          <tr><td>ElevenLabs Starter</td><td>$5/month</td></tr>
+          <tr><td>Kling AI (Basic)</td><td>$8/month</td></tr>
+          <tr><td>Epidemic Sound</td><td>$15/month</td></tr>
+          <tr><td>CapCut</td><td>Free</td></tr>
+          <tr><td class="total">Total</td><td class="total">~$48/month</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;font-size:13px;color:var(--text3)">Unlocks better AI quality, more video credits, professional music. Recommended after first month.</p>
+    </div>
+
+    <div class="card" style="border-top:3px solid var(--accent3)">
+      <div class="tag tag-purple">Professional ($100/month)</div>
+      <h3 style="margin-top:10px">Scaling Stack</h3>
+      <table class="budget-table" style="margin-top:12px">
+        <tbody>
+          <tr><td>Claude Pro</td><td>$20/month</td></tr>
+          <tr><td>ElevenLabs Creator</td><td>$22/month</td></tr>
+          <tr><td>Runway Basic</td><td>$15/month</td></tr>
+          <tr><td>Kling AI Standard</td><td>$15/month</td></tr>
+          <tr><td>Epidemic Sound</td><td>$15/month</td></tr>
+          <tr><td>Make.com Basic</td><td>$9/month</td></tr>
+          <tr><td class="total">Total</td><td class="total">~$96/month</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="border-top:3px solid var(--coral)">
+      <div class="tag tag-amber">Advanced ($300/month)</div>
+      <h3 style="margin-top:10px">Multi-Page Stack</h3>
+      <table class="budget-table" style="margin-top:12px">
+        <tbody>
+          <tr><td>Claude Pro</td><td>$20</td></tr>
+          <tr><td>ElevenLabs Scale</td><td>$99</td></tr>
+          <tr><td>Runway Standard</td><td>$35</td></tr>
+          <tr><td>Kling AI Pro</td><td>$43</td></tr>
+          <tr><td>Epidemic Sound</td><td>$15</td></tr>
+          <tr><td>Make.com Core</td><td>$16</td></tr>
+          <tr><td>Airtable Teams</td><td>$20</td></tr>
+          <tr><td>VA (part-time)</td><td>~$100</td></tr>
+          <tr><td class="total">Total</td><td class="total">~$348/month</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;font-size:13px;color:var(--text3)">This tier runs 3+ pages semi-automatically and can generate $2,000–$10,000+/month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLISTS -->
+<section class="section" id="checklists">
+  <div class="section-header">
+    <div class="phase-num" style="background:linear-gradient(135deg,#fbbf24,#fb923c)">✅</div>
+    <div>
+      <h2>Daily, Weekly & Monthly Checklists</h2>
+      <p>Print these out and use them every day</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>📅 Daily Checklist</h3>
+      <ul class="checklist">
+        <li>Check yesterday's Reel performance (views, shares, follows)</li>
+        <li>Note any winning patterns in Google Sheets</li>
+        <li>Generate/review today's script (Claude)</li>
+        <li>Create voiceover (ElevenLabs)</li>
+        <li>Generate AI video clips (Kling/Runway)</li>
+        <li>Edit video in CapCut (captions, music, transitions)</li>
+        <li>Write caption (hook + 3–5 hashtags + CTA)</li>
+        <li>Upload and schedule in Meta Business Suite</li>
+        <li>Reply to comments on yesterday's post</li>
+        <li>Log performance data in tracking sheet</li>
+      </ul>
+    </div>
+    <div>
+      <h3>📆 Weekly Checklist</h3>
+      <ul class="checklist">
+        <li>Review week's performance — which 3 videos performed best?</li>
+        <li>Identify the winning formula (hook? topic? length? style?)</li>
+        <li>Plan next week's content calendar with 7+ ideas</li>
+        <li>Batch create next week's scripts in one session</li>
+        <li>Check follower growth trajectory (on track?)</li>
+        <li>Review and update affiliate links in bio</li>
+        <li>Research 3 trending topics in your niche</li>
+        <li>Check for any policy notifications from Facebook</li>
+        <li>Review and optimize posting times based on analytics</li>
+        <li>Update/back up Google Sheets content database</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>📊 Monthly Checklist</h3>
+  <ul class="checklist">
+    <li>Full month analytics review — views, followers, engagement rate</li>
+    <li>Check monetization eligibility requirements (how close are you?)</li>
+    <li>Revenue report — what did you earn this month from each stream?</li>
+    <li>Review and refresh page branding (profile photo, cover, bio)</li>
+    <li>Research competitors — what's working for top pages in your niche?</li>
+    <li>Create a "best of" compilation from top-performing clips</li>
+    <li>Evaluate AI tools — any better options emerged? Worth upgrading?</li>
+    <li>Review automation workflows — any bottlenecks or failures?</li>
+    <li>Plan next month's content themes and campaigns</li>
+    <li>Assess whether it's time to launch a second page</li>
+    <li>Check for new Facebook monetization programs or policy updates</li>
+    <li>Update SOP documents with lessons learned</li>
+  </ul>
+</section>
+
+<!-- 90-DAY PLAN -->
+<section class="section" id="day90">
+  <div class="section-header">
+    <div class="phase-num" style="background:linear-gradient(135deg,#f472b6,#a78bfa)">🚀</div>
+    <div>
+      <h2>Step-by-Step 90-Day Action Plan</h2>
+      <p>Exactly what to do, day by day, for your first 90 days</p>
+    </div>
+  </div>
+
+  <h3>Days 1–7: Setup Week</h3>
+  <div class="card">
+    <ol class="step-list">
+      <li><strong>Day 1:</strong> Choose your niche (use Phase 1 guide). Create your Facebook Page with optimized name, bio, profile photo, cover photo.</li>
+      <li><strong>Day 2:</strong> Sign up for: ElevenLabs (free), CapCut (free), Kling AI (free), Claude (free). Set up Meta Business Suite.</li>
+      <li><strong>Day 3:</strong> Create your first video using Workflow 1 (Motivational — easiest). Post it. Don't worry about quality — just ship it.</li>
+      <li><strong>Day 4:</strong> Create and post Video #2. Set up your Google Sheets content calendar.</li>
+      <li><strong>Day 5:</strong> Create and post Video #3. Set up your Claude script prompts. Generate 20 ideas for next 2 weeks.</li>
+      <li><strong>Day 6:</strong> Batch create 5 videos. Schedule them for Days 7–11 in Meta Business Suite. Study your first 3 posts' analytics.</li>
+      <li><strong>Day 7:</strong> Review week 1. Identify what worked. Plan week 2 content around winning formats.</li>
+    </ol>
+  </div>
+
+  <h3>Days 8–30: Growth Sprint</h3>
+  <div class="card">
+    <p>Post 1–2 Reels per day. Focus on testing hooks. Try 3 different hook styles per week to find what resonates with your audience. Key actions:</p>
+    <ul>
+      <li>Day 10: Set up Make.com free automation for script generation</li>
+      <li>Day 14: Analyze your best-performing video — make 5 more like it</li>
+      <li>Day 20: Check follower count. If under 200, pivot your hook style</li>
+      <li>Day 25: Add affiliate link to bio. Pick 1 affiliate program for your niche</li>
+      <li>Day 30: Full month review. You should have 300–1,000 followers if consistent</li>
+    </ul>
+  </div>
+
+  <h3>Days 31–60: Scaling Content</h3>
+  <div class="card">
+    <p>Scale to 2–3 Reels/day. Upgrade to ElevenLabs paid ($5) for better voice quality. Start batch production on Sundays. Key actions:</p>
+    <ul>
+      <li>Day 35: Start using Runway or Kling paid tier for better AI video clips</li>
+      <li>Day 40: Reach 1,000 followers → Apply for Facebook Stars</li>
+      <li>Day 45: Add 2nd affiliate program. Start tracking click-through rates</li>
+      <li>Day 50: Begin creating your first digital product (simple PDF guide for your niche)</li>
+      <li>Day 60: Target: 2,500–5,000 followers. Check In-Stream Ads eligibility.</li>
+    </ul>
+  </div>
+
+  <h3>Days 61–90: Monetization Push</h3>
+  <div class="card">
+    <p>Full automation workflow running. Monetization enabled. Focus on maximizing revenue per Reel. Key actions:</p>
+    <ul>
+      <li>Day 65: Apply for Facebook In-Stream Ads if 5,000 followers + 60K minutes watched</li>
+      <li>Day 70: Launch your first digital product ($7–27 eBook or template)</li>
+      <li>Day 75: Reach out to 5 brands for sponsorship deals. Send media kit.</li>
+      <li>Day 80: Evaluate starting Page #2 if Page 1 is on autopilot</li>
+      <li>Day 85: Hire VA for 5 hours/week if earning $200+/month</li>
+      <li>Day 90: Full review. You should be earning $200–$1,000/month. Plan next 90 days.</li>
+    </ul>
+  </div>
+
+  <div class="highlight-green">
+    <strong>🎯 Remember the Golden Rule:</strong> The creator who posts the most consistently, tests the most hooks, and never stops learning wins. 90 days of daily action will put you ahead of 95% of people who start and quit. Commit to the process, not just the outcome.
+  </div>
+
+  <div style="text-align:center;padding:2rem 0;">
+    <div style="font-size:2rem;margin-bottom:8px">🚀</div>
+    <h3 style="font-size:1.2rem;color:#fff;margin-bottom:4px">You now have everything you need.</h3>
+    <p style="color:var(--text3)">Start today. Post your first Reel within 48 hours. The rest is iteration.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('#sidebar a');
+  function updateNav() {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+</script>
+</body>
+</html>
